@@ -3,183 +3,213 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Prabuddha Bhatarai — Portfolio</title>
-<meta name="description" content="Personal portfolio of Prabuddha Bhatarai.">
+<title>Prabuddha Bhatarai</title>
+<meta name="description" content="Academic homepage of Prabuddha Bhatarai.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Inter:wght@400;500&display=swap" rel="stylesheet">
 <style>
+  /* Academic homepage: serif text, quiet paper ground, deep crimson accent, two-column layout */
   :root {
-    --bg: #fafaf9;
-    --text: #1c1917;
-    --muted: #78716c;
-    --line: #e7e5e4;
-    --accent: #2563eb;
-    --card: #ffffff;
+    color-scheme: light dark;
+    --bg: light-dark(#fdfcf9, #14130f);
+    --ink: light-dark(#1f1d1a, #ece9e2);
+    --muted: light-dark(#6b665e, #a39e94);
+    --line: light-dark(#e6e1d6, #2c2a25);
+    --accent: light-dark(#8c1d2c, #e38a95);
+    --chip: light-dark(#f4f0e7, #1e1c18);
   }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #0c0a09;
-      --text: #f5f5f4;
-      --muted: #a8a29e;
-      --line: #292524;
-      --accent: #60a5fa;
-      --card: #1c1917;
-    }
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; }
+  :root[data-theme=light] { color-scheme: light; }
+  :root[data-theme=dark] { color-scheme: dark; }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+  * { box-sizing: border-box; margin: 0; padding: 0; min-width: 0; }
+  html { scroll-behavior: smooth; scroll-padding-top: 72px; }
   body {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    line-height: 1.65;
-    -webkit-font-smoothing: antialiased;
+    font: 17px/1.65 "Source Serif 4", Georgia, "Times New Roman", serif;
+    background: var(--bg); color: var(--ink);
+    -webkit-font-smoothing: antialiased; overflow-x: clip;
   }
-  .wrap { max-width: 720px; margin: 0 auto; padding: 0 24px; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .sans { font-family: Inter, -apple-system, "Segoe UI", sans-serif; }
 
-  nav {
-    position: sticky; top: 0; z-index: 10;
-    background: color-mix(in srgb, var(--bg) 85%, transparent);
-    backdrop-filter: blur(8px);
-    border-bottom: 1px solid var(--line);
-  }
-  nav .wrap { display: flex; justify-content: space-between; align-items: center; height: 60px; }
-  nav .logo { font-weight: 600; text-decoration: none; color: var(--text); }
-  nav ul { display: flex; gap: 22px; list-style: none; }
-  nav a { color: var(--muted); text-decoration: none; font-size: 0.95rem; }
-  nav a:hover { color: var(--text); }
+  nav { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--bg) 90%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+  nav .in { max-width: 1040px; margin: 0 auto; padding: 0 24px; height: 58px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  nav .name { font-weight: 600; color: var(--ink); font-size: 1.05rem; white-space: nowrap; }
+  nav ul { list-style: none; display: flex; gap: 20px; overflow-x: auto; font-size: 0.88rem; }
+  nav ul a { color: var(--muted); white-space: nowrap; }
+  nav ul a:hover { color: var(--ink); text-decoration: none; }
 
-  header { padding: 96px 0 64px; }
-  .avatar {
-    width: 72px; height: 72px; border-radius: 50%;
-    background: var(--line); display: grid; place-items: center;
-    font-weight: 600; font-size: 1.4rem; color: var(--muted);
-    margin-bottom: 28px; overflow: hidden;
-  }
-  .avatar img { width: 100%; height: 100%; object-fit: cover; }
-  h1 { font-size: clamp(2rem, 6vw, 2.8rem); line-height: 1.15; letter-spacing: -0.02em; font-weight: 700; }
-  .tagline { color: var(--muted); font-size: 1.15rem; margin-top: 14px; max-width: 560px; }
-  .buttons { display: flex; gap: 12px; margin-top: 32px; flex-wrap: wrap; }
-  .btn {
-    display: inline-block; padding: 10px 18px; border-radius: 8px;
-    text-decoration: none; font-weight: 500; font-size: 0.95rem;
-    border: 1px solid var(--line); color: var(--text); transition: border-color .15s, transform .15s;
-  }
-  .btn:hover { border-color: var(--muted); transform: translateY(-1px); }
-  .btn.primary { background: var(--text); color: var(--bg); border-color: var(--text); }
+  .page { max-width: 1040px; margin: 0 auto; padding: 56px 24px 40px; display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 56px; }
 
-  section { padding: 56px 0; border-top: 1px solid var(--line); }
-  h2 {
-    font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.12em;
-    color: var(--muted); font-weight: 600; margin-bottom: 28px;
-  }
-  section p + p { margin-top: 14px; }
+  aside { position: sticky; top: 90px; align-self: start; }
+  .photo { width: 180px; aspect-ratio: 1; border-radius: 50%; background: var(--chip); border: 1px solid var(--line); display: grid; place-items: center; font-size: 2.6rem; color: var(--muted); overflow: hidden; }
+  .photo img { width: 100%; height: 100%; object-fit: cover; }
+  aside h1 { font-size: 1.7rem; line-height: 1.15; margin-top: 22px; font-weight: 700; }
+  aside .role { color: var(--muted); margin-top: 6px; font-style: italic; }
+  aside .aff { margin-top: 2px; font-size: 0.95rem; }
+  .links { list-style: none; margin-top: 22px; display: grid; gap: 8px; font-size: 0.88rem; }
+  .links li { display: flex; align-items: center; gap: 10px; }
+  .links svg { width: 16px; height: 16px; flex: none; fill: none; stroke: var(--muted); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .cv { display: inline-block; margin-top: 22px; padding: 9px 16px; border: 1px solid var(--accent); border-radius: 6px; font-size: 0.88rem; font-weight: 500; }
+  .cv:hover { background: var(--accent); color: var(--bg); text-decoration: none; }
 
-  .projects { display: grid; gap: 16px; }
-  .project {
-    display: block; padding: 22px; border: 1px solid var(--line); border-radius: 12px;
-    background: var(--card); text-decoration: none; color: inherit;
-    transition: border-color .15s, transform .15s;
-  }
-  .project:hover { border-color: var(--accent); transform: translateY(-2px); }
-  .project h3 { font-size: 1.05rem; font-weight: 600; display: flex; justify-content: space-between; gap: 12px; }
-  .project h3 span { color: var(--muted); font-weight: 400; }
-  .project p { color: var(--muted); margin-top: 6px; font-size: 0.97rem; }
-  .tags { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
-  .tags li {
-    list-style: none; font-size: 0.78rem; padding: 3px 10px; border-radius: 999px;
-    background: var(--bg); border: 1px solid var(--line); color: var(--muted);
-  }
+  main section { padding-bottom: 44px; margin-bottom: 44px; border-bottom: 1px solid var(--line); }
+  main section:last-child { border-bottom: 0; }
+  h2 { font-size: 1.45rem; font-weight: 600; margin-bottom: 18px; display: flex; align-items: baseline; gap: 12px; }
+  h2::after { content: ""; flex: 1; height: 1px; background: var(--line); transform: translateY(-5px); }
+  p + p { margin-top: 14px; }
+  .note { font-size: 0.78rem; color: var(--muted); margin-bottom: 14px; }
 
-  .skills { display: flex; flex-wrap: wrap; gap: 10px; }
-  .skills li { list-style: none; padding: 6px 14px; border: 1px solid var(--line); border-radius: 8px; font-size: 0.93rem; }
+  .interests { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+  .interests li { background: var(--chip); border: 1px solid var(--line); padding: 4px 12px; border-radius: 999px; font-size: 0.82rem; }
 
-  .contact-links { display: flex; flex-direction: column; gap: 10px; margin-top: 18px; }
-  .contact-links a { color: var(--accent); text-decoration: none; width: fit-content; }
-  .contact-links a:hover { text-decoration: underline; }
+  .news { list-style: none; display: grid; gap: 10px; }
+  .news li { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 14px; }
+  .news time { color: var(--muted); font-size: 0.82rem; padding-top: 4px; white-space: nowrap; }
 
-  footer { padding: 40px 0 56px; color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--line); }
+  .entry { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 16px; }
+  .entry + .entry { margin-top: 20px; }
+  .entry h3 { font-size: 1.05rem; font-weight: 600; }
+  .entry .when { color: var(--muted); font-size: 0.82rem; white-space: nowrap; padding-top: 3px; }
+  .entry .sub { grid-column: 1 / -1; color: var(--muted); font-style: italic; }
+  .entry .desc { grid-column: 1 / -1; font-size: 0.97rem; }
 
-  @media (max-width: 520px) {
+  .pubs { list-style: none; counter-reset: p; display: grid; gap: 18px; }
+  .pubs li { counter-increment: p; position: relative; padding-left: 34px; }
+  .pubs li::before { content: "[" counter(p) "]"; position: absolute; left: 0; color: var(--muted); font-size: 0.88rem; top: 2px; }
+  .pubs .t { font-weight: 600; }
+  .pubs .a b { font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+  .pubs .v { font-style: italic; color: var(--muted); }
+  .tags { display: flex; gap: 8px; margin-top: 6px; font-size: 0.75rem; }
+  .tags a { border: 1px solid var(--line); padding: 1px 9px; border-radius: 4px; }
+
+  .projects { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+  .proj { display: block; border: 1px solid var(--line); border-radius: 8px; padding: 16px 18px; color: var(--ink); transition: border-color .15s; }
+  .proj:hover { border-color: var(--accent); text-decoration: none; }
+  .proj h3 { font-size: 1rem; font-weight: 600; }
+  .proj p { font-size: 0.92rem; color: var(--muted); margin-top: 4px; }
+  .proj .lang { font-size: 0.75rem; color: var(--accent); margin-top: 10px; }
+
+  footer { max-width: 1040px; margin: 0 auto; padding: 24px 24px 48px; color: var(--muted); font-size: 0.8rem; border-top: 1px solid var(--line); }
+
+  @media (max-width: 800px) {
+    .page { grid-template-columns: minmax(0, 1fr); gap: 40px; padding-top: 36px; }
+    aside { position: static; text-align: center; }
+    .photo { margin: 0 auto; width: 140px; }
+    .links { justify-items: center; }
     nav ul { gap: 14px; }
-    header { padding: 64px 0 48px; }
+  }
+  @media (max-width: 480px) {
+    nav .name { display: none; }
+    .news li { grid-template-columns: minmax(0, 1fr); gap: 0; }
+    .entry { grid-template-columns: minmax(0, 1fr); }
   }
 </style>
 </head>
 <body>
 
 <nav>
-  <div class="wrap">
-    <a class="logo" href="#">PB</a>
+  <div class="in sans">
+    <a class="name" href="#" style="font-family:'Source Serif 4',serif">Prabuddha Bhatarai</a>
     <ul>
       <li><a href="#about">About</a></li>
-      <li><a href="#projects">Projects</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#publications">Publications</a></li>
+      <li><a href="#projects">Research</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
   </div>
 </nav>
 
-<main class="wrap">
+<div class="page">
 
-  <header>
-    <!-- Swap the initials for a photo: <img src="photo.jpg" alt="Prabuddha Bhatarai"> -->
-    <div class="avatar">PB</div>
-    <h1>Hi, I'm Prabuddha Bhatarai.</h1>
-    <p class="tagline">A short line about what you do — e.g. developer, designer, student — and what you care about building.</p>
-    <div class="buttons">
-      <a class="btn primary" href="#projects">See my work</a>
-      <a class="btn" href="https://github.com/PrabuddhaBhatarai">GitHub</a>
-    </div>
-  </header>
-
-  <section id="about">
-    <h2>About</h2>
-    <p>Write two or three sentences about yourself here: where you are, what you're working on, and what you're learning right now.</p>
-    <p>Add a second paragraph for anything else worth knowing — interests, background, or what kind of work you're looking for.</p>
-  </section>
-
-  <section id="projects">
-    <h2>Projects</h2>
-    <div class="projects">
-      <a class="project" href="https://github.com/PrabuddhaBhatarai/project-one">
-        <h3>Project One <span>↗</span></h3>
-        <p>One sentence on what it does and why you built it.</p>
-        <ul class="tags"><li>JavaScript</li><li>HTML</li><li>CSS</li></ul>
-      </a>
-      <a class="project" href="https://github.com/PrabuddhaBhatarai/project-two">
-        <h3>Project Two <span>↗</span></h3>
-        <p>One sentence on what it does and why you built it.</p>
-        <ul class="tags"><li>Python</li><li>API</li></ul>
-      </a>
-      <a class="project" href="https://github.com/PrabuddhaBhatarai/project-three">
-        <h3>Project Three <span>↗</span></h3>
-        <p>One sentence on what it does and why you built it.</p>
-        <ul class="tags"><li>React</li><li>Design</li></ul>
-      </a>
-    </div>
-  </section>
-
-  <section id="skills">
-    <h2>Skills</h2>
-    <ul class="skills">
-      <li>JavaScript</li><li>Python</li><li>HTML &amp; CSS</li><li>Git</li><li>React</li><li>SQL</li>
+  <aside>
+    <!-- To use a photo: upload photo.jpg to the repo and replace "PB" with <img src="photo.jpg" alt="Prabuddha Bhatarai"> -->
+    <div class="photo">PB</div>
+    <h1>Prabuddha Bhatarai</h1>
+    <p class="role">PhD Student, Speech, Language &amp; Hearing Sciences</p>
+    <p class="aff"><a href="https://labs.utdallas.edu/neuro-aud-lab">Neuroaudiology Lab</a><br>The University of Texas at Dallas</p>
+    <ul class="links sans">
+      <li><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span>email@utdallas.edu</span></li>
+      <li><svg viewBox="0 0 24 24"><path d="M9 19c-4 1.5-4-2-6-2.5m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg><a href="https://github.com/PrabuddhaBhatarai">PrabuddhaBhatarai</a></li>
+      <li><svg viewBox="0 0 24 24"><path d="M4 19.5V5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v14.5"/><path d="M4 19.5A1.5 1.5 0 0 0 5.5 21H20"/><path d="M8 7h8M8 11h6"/></svg><a href="https://scholar.google.com/">Google Scholar</a></li>
+      <li><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/></svg><a href="https://www.linkedin.com/">LinkedIn</a></li>
     </ul>
-  </section>
+    <a class="cv sans" href="cv.pdf">Download CV</a>
+  </aside>
 
-  <section id="contact">
-    <h2>Contact</h2>
-    <p>Want to work together or just say hi? Reach out.</p>
-    <div class="contact-links">
-      <a href="mailto:you@example.com">you@example.com</a>
-      <a href="https://github.com/PrabuddhaBhatarai">github.com/PrabuddhaBhatarai</a>
-      <a href="https://www.linkedin.com/in/your-profile">LinkedIn</a>
-    </div>
-  </section>
+  <main>
+    <section id="about">
+      <h2>About</h2>
+      <p>I am a PhD student in Speech, Language and Hearing Sciences at The University of Texas at Dallas, working in the <a href="https://labs.utdallas.edu/neuro-aud-lab">Neuroaudiology Lab</a> with Dr. Kelly Jahn at the Callier Center for Communication Disorders.</p>
+      <p>My current research looks at how people with cochlear implants respond to everyday, naturally occurring sounds — both behaviorally and through autonomic (physiological) measures. I trained as an audiologist in Nepal and India before coming to UT Dallas.</p>
+      <p>Outside the lab, I enjoy playing chess, watching cricket and exploring new TV shows.</p>
+      <ul class="interests sans">
+        <li>Cochlear implants</li><li>Sound sensitivity &amp; hyperacusis</li><li>Autonomic responses to sound</li><li>Tinnitus</li><li>Hearing health in Nepal</li>
+      </ul>
+    </section>
 
-</main>
+    <section id="news">
+      <h2>News</h2>
+      <ul class="news">
+        <li><time class="sans">Dec 2026</time><span>Launched this website.</span></li>
+        <li><time class="sans">2024</time><span>Paper on quality of life in Nepali children with cochlear implants published in the <em>Indian Journal of Otolaryngology and Head &amp; Neck Surgery</em>.</span></li>
+      </ul>
+    </section>
 
-<footer>
-  <div class="wrap">© <span id="year"></span> Prabuddha Bhatarai · Hosted on GitHub Pages</div>
-</footer>
+    <section id="education">
+      <h2>Education</h2>
+      <div class="entry">
+        <h3>PhD, Speech, Language and Hearing Sciences</h3><span class="when sans">In progress</span>
+        <span class="sub">The University of Texas at Dallas, USA</span>
+        <p class="desc">Neuroaudiology Lab · Advisor: Kelly Jahn, AuD, PhD</p>
+      </div>
+      <div class="entry">
+        <h3>M.Sc. Audiology</h3>
+        <span class="sub">All India Institute of Speech and Hearing, Mysuru, India</span>
+      </div>
+      <div class="entry">
+        <h3>Bachelor in Audiology and Speech-Language Pathology (BASLP)</h3>
+        <span class="sub">Institute of Medicine, Tribhuvan University, Kathmandu, Nepal</span>
+      </div>
+    </section>
 
-<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+    <section id="publications">
+      <h2>Publications</h2>
+      <ol class="pubs">
+        <li>
+          <div class="t">Examining the Quality of Life of Hearing-Impaired Children in Nepal with Cochlear Implants: Perspectives From Parents</div>
+          <div class="a">A. Bhattarai, S. Aryal, <b>P. Bhatarai</b>, A. Ghimire</div>
+          <div class="v">Indian Journal of Otolaryngology and Head &amp; Neck Surgery, 2024</div>
+        </li>
+        <li>
+          <div class="t">Awareness and Experience of Tinnitus in Nepalese Young Adult Population</div>
+          <div class="a">S. Aryal, <b>P. Bhatarai</b>, P. Prabhu</div>
+          <div class="v">Annals of Otology and Neurotology, 5(1), 36–43, 2022</div>
+        </li>
+      </ol>
+    </section>
+
+    <section id="projects">
+      <h2>Current Research</h2>
+      <div class="projects">
+        <div class="proj">
+          <h3>Responses to everyday sounds with cochlear implants</h3><p>Measuring behavioral and autonomic reactions to naturally occurring sounds in cochlear implant users.</p><div class="lang sans">Neuroaudiology Lab · UT Dallas</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <h2>Contact</h2>
+      <p>The best way to reach me is by email at <span class="sans" style="font-size:.92em">email@utdallas.edu</span>. I'm happy to talk about research, collaborations or questions about my work.</p>
+      <p>Neuroaudiology Lab, Callier Center – Dallas, 1966 Inwood Rd., Room J226, Dallas, TX 75235</p>
+    </section>
+  </main>
+</div>
+
+<footer class="sans">© <span id="y"></span> Prabuddha Bhatarai · Hosted on GitHub Pages</footer>
+
+<script>{ document.getElementById('y').textContent = new Date().getFullYear(); }</script>
 </body>
 </html>
