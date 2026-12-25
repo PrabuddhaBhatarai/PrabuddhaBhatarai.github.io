@@ -4,211 +4,394 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Prabuddha Bhatarai</title>
-<meta name="description" content="Academic homepage of Prabuddha Bhatarai.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<meta name="description" content="Prabuddha Bhatarai — PhD candidate at UT Dallas studying how people with cochlear implants experience emotion through sound.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-  /* Academic homepage: serif text, quiet paper ground, deep crimson accent, two-column layout */
-  :root {
-    color-scheme: light dark;
-    --bg: light-dark(#fdfcf9, #14130f);
-    --ink: light-dark(#1f1d1a, #ece9e2);
-    --muted: light-dark(#6b665e, #a39e94);
-    --line: light-dark(#e6e1d6, #2c2a25);
-    --accent: light-dark(#8c1d2c, #e38a95);
-    --chip: light-dark(#f4f0e7, #1e1c18);
-  }
-  :root[data-theme=light] { color-scheme: light; }
-  :root[data-theme=dark] { color-scheme: dark; }
-  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
-  * { box-sizing: border-box; margin: 0; padding: 0; min-width: 0; }
-  html { scroll-behavior: smooth; scroll-padding-top: 72px; }
-  body {
-    font: 17px/1.65 "Source Serif 4", Georgia, "Times New Roman", serif;
-    background: var(--bg); color: var(--ink);
-    -webkit-font-smoothing: antialiased; overflow-x: clip;
-  }
-  a { color: var(--accent); text-decoration: none; }
-  a:hover { text-decoration: underline; text-underline-offset: 3px; }
-  .sans { font-family: Inter, -apple-system, "Segoe UI", sans-serif; }
-
-  nav { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--bg) 90%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
-  nav .in { max-width: 1040px; margin: 0 auto; padding: 0 24px; height: 58px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-  nav .name { font-weight: 600; color: var(--ink); font-size: 1.05rem; white-space: nowrap; }
-  nav ul { list-style: none; display: flex; gap: 20px; overflow-x: auto; font-size: 0.88rem; }
-  nav ul a { color: var(--muted); white-space: nowrap; }
-  nav ul a:hover { color: var(--ink); text-decoration: none; }
-
-  .page { max-width: 1040px; margin: 0 auto; padding: 56px 24px 40px; display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 56px; }
-
-  aside { position: sticky; top: 90px; align-self: start; }
-  .photo { width: 180px; aspect-ratio: 1; border-radius: 50%; background: var(--chip); border: 1px solid var(--line); display: grid; place-items: center; font-size: 2.6rem; color: var(--muted); overflow: hidden; }
-  .photo img { width: 100%; height: 100%; object-fit: cover; }
-  aside h1 { font-size: 1.7rem; line-height: 1.15; margin-top: 22px; font-weight: 700; }
-  aside .role { color: var(--muted); margin-top: 6px; font-style: italic; }
-  aside .aff { margin-top: 2px; font-size: 0.95rem; }
-  .links { list-style: none; margin-top: 22px; display: grid; gap: 8px; font-size: 0.88rem; }
-  .links li { display: flex; align-items: center; gap: 10px; }
-  .links svg { width: 16px; height: 16px; flex: none; fill: none; stroke: var(--muted); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-  .cv { display: inline-block; margin-top: 22px; padding: 9px 16px; border: 1px solid var(--accent); border-radius: 6px; font-size: 0.88rem; font-weight: 500; }
-  .cv:hover { background: var(--accent); color: var(--bg); text-decoration: none; }
-
-  main section { padding-bottom: 44px; margin-bottom: 44px; border-bottom: 1px solid var(--line); }
-  main section:last-child { border-bottom: 0; }
-  h2 { font-size: 1.45rem; font-weight: 600; margin-bottom: 18px; display: flex; align-items: baseline; gap: 12px; }
-  h2::after { content: ""; flex: 1; height: 1px; background: var(--line); transform: translateY(-5px); }
-  p + p { margin-top: 14px; }
-  .note { font-size: 0.78rem; color: var(--muted); margin-bottom: 14px; }
-
-  .interests { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
-  .interests li { background: var(--chip); border: 1px solid var(--line); padding: 4px 12px; border-radius: 999px; font-size: 0.82rem; }
-
-  .news { list-style: none; display: grid; gap: 10px; }
-  .news li { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 14px; }
-  .news time { color: var(--muted); font-size: 0.82rem; padding-top: 4px; white-space: nowrap; }
-
-  .entry { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 16px; }
-  .entry + .entry { margin-top: 20px; }
-  .entry h3 { font-size: 1.05rem; font-weight: 600; }
-  .entry .when { color: var(--muted); font-size: 0.82rem; white-space: nowrap; padding-top: 3px; }
-  .entry .sub { grid-column: 1 / -1; color: var(--muted); font-style: italic; }
-  .entry .desc { grid-column: 1 / -1; font-size: 0.97rem; }
-
-  .pubs { list-style: none; counter-reset: p; display: grid; gap: 18px; }
-  .pubs li { counter-increment: p; position: relative; padding-left: 34px; }
-  .pubs li::before { content: "[" counter(p) "]"; position: absolute; left: 0; color: var(--muted); font-size: 0.88rem; top: 2px; }
-  .pubs .t { font-weight: 600; }
-  .pubs .a b { font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
-  .pubs .v { font-style: italic; color: var(--muted); }
-  .tags { display: flex; gap: 8px; margin-top: 6px; font-size: 0.75rem; }
-  .tags a { border: 1px solid var(--line); padding: 1px 9px; border-radius: 4px; }
-
-  .projects { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
-  .proj { display: block; border: 1px solid var(--line); border-radius: 8px; padding: 16px 18px; color: var(--ink); transition: border-color .15s; }
-  .proj:hover { border-color: var(--accent); text-decoration: none; }
-  .proj h3 { font-size: 1rem; font-weight: 600; }
-  .proj p { font-size: 0.92rem; color: var(--muted); margin-top: 4px; }
-  .proj .lang { font-size: 0.75rem; color: var(--accent); margin-top: 10px; }
-
-  footer { max-width: 1040px; margin: 0 auto; padding: 24px 24px 48px; color: var(--muted); font-size: 0.8rem; border-top: 1px solid var(--line); }
-
-  @media (max-width: 800px) {
-    .page { grid-template-columns: minmax(0, 1fr); gap: 40px; padding-top: 36px; }
-    aside { position: static; text-align: center; }
-    .photo { margin: 0 auto; width: 140px; }
-    .links { justify-items: center; }
-    nav ul { gap: 14px; }
-  }
-  @media (max-width: 480px) {
-    nav .name { display: none; }
-    .news li { grid-template-columns: minmax(0, 1fr); gap: 0; }
-    .entry { grid-template-columns: minmax(0, 1fr); }
-  }
+/* VOICE: warm, confident, scientific  IDEA: a sound's journey — ear to implant to heart
+   PICTURE: cochlea spiral with electrode array between sound waves and a heartbeat
+   COLOUR/TYPE: deep teal fields, coral accent, pale aqua bands; Outfit + Inter
+   LAYOUT: full-bleed colour bands, cards, long lists folded behind "show all" */
+:root { color-scheme: light dark;
+  --teal: light-dark(#0b4f5c, #0a3c46); --teal-2: light-dark(#0e6170, #0d4b57);
+  --coral: #ff6b57; --coral-ink: light-dark(#d94632, #ff8a7a);
+  --aqua: light-dark(#e4f2f0, #10272b); --bg: light-dark(#ffffff, #0b181b);
+  --ink: light-dark(#13262b, #e5efee); --muted: light-dark(#587074, #93abad);
+  --line: light-dark(#d7e6e3, #1f363a); --card: light-dark(#ffffff, #112327); }
+:root[data-theme=light] { color-scheme: light; } :root[data-theme=dark] { color-scheme: dark; }
+@media (prefers-reduced-motion: reduce) { *,*::before,*::after { animation: none !important; transition: none !important; } }
+* { box-sizing: border-box; margin: 0; padding: 0; min-width: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 70px; }
+body { font: 16px/1.6 Inter, -apple-system, "Segoe UI", sans-serif; background: var(--bg); color: var(--ink); overflow-x: clip; -webkit-font-smoothing: antialiased; }
+a { color: var(--coral-ink); text-decoration: none; } a:hover { text-decoration: underline; text-underline-offset: 3px; }
+h1, h2, h3 { font-family: Outfit, Inter, sans-serif; line-height: 1.1; text-wrap: balance; }
+.wrap { max-width: 1160px; margin: 0 auto; padding: 0 max(5vw, 18px); }
+.band { padding: clamp(56px, 8vw, 104px) 0; }
+.eyebrow { font-size: .85rem; font-weight: 600; color: var(--coral-ink); margin-bottom: 10px; }
+.sec-h { font-size: clamp(1.9rem, 4vw, 2.7rem); font-weight: 600; margin-bottom: 14px; }
+.lede { color: var(--muted); max-width: 640px; font-size: 1.05rem; }
+.more { margin-top: 22px; }
+.more summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; font-weight: 600; font-size: .92rem; color: var(--ink); border: 1.5px solid var(--line); border-radius: 999px; padding: 10px 18px; min-height: 44px; }
+.more summary::-webkit-details-marker { display: none; }
+.more summary::after { content: "+"; font-size: 1.1rem; color: var(--coral-ink); }
+.more[open] summary::after { content: "–"; }
+.more summary:hover { border-color: var(--coral); }
+.more summary:focus-visible, .btn:focus-visible, nav a:focus-visible { outline: 3px solid var(--coral); outline-offset: 3px; }
 </style>
 </head>
 <body>
 
+<style>
+nav { position: sticky; top: 0; z-index: 20; background: var(--teal); color: #fff; }
+nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 18px; height: 62px; }
+nav .logo { font-family: Outfit, sans-serif; font-weight: 600; font-size: 1.1rem; color: #fff; white-space: nowrap; display: flex; align-items: center; gap: 10px; }
+nav .logo i { width: 30px; height: 30px; border-radius: 50%; background: var(--coral); display: grid; place-items: center; font-style: normal; font-size: .8rem; }
+nav ul { list-style: none; display: flex; gap: 22px; overflow-x: auto; scrollbar-width: none; }
+nav li { flex: none; }
+nav ul a { color: rgba(255,255,255,.78); font-size: .92rem; font-weight: 500; }
+nav ul a:hover { color: #fff; text-decoration: none; }
+@media (max-width: 720px) { nav .logo span { display: none; } nav ul { gap: 16px; } }
+
+.hero { background: radial-gradient(1200px 600px at 85% 30%, var(--teal-2), var(--teal) 60%); color: #fff; overflow: hidden; }
+.hero .wrap { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 40px; align-items: center; padding-top: clamp(48px, 7vw, 96px); padding-bottom: 12px; }
+.hero .hi { display: inline-flex; align-items: center; gap: 8px; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.18); padding: 6px 14px; border-radius: 999px; font-size: .85rem; margin-bottom: 22px; }
+.hero .hi::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--coral); box-shadow: 0 0 0 4px rgba(255,107,87,.3); }
+.hero h1 { font-size: clamp(2.4rem, 6vw, 4rem); font-weight: 700; letter-spacing: -.02em; }
+.hero h1 em { font-style: normal; color: var(--coral); }
+.hero .sub { font-size: clamp(1.05rem, 2vw, 1.25rem); color: rgba(255,255,255,.82); margin-top: 18px; max-width: 520px; }
+.hero .who { margin-top: 16px; font-size: .95rem; color: rgba(255,255,255,.7); }
+.hero .who a { color: #fff; border-bottom: 1px solid rgba(255,255,255,.4); }
+.hero .who a:hover { text-decoration: none; border-color: var(--coral); }
+.btns { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+.btn { display: inline-flex; align-items: center; gap: 8px; min-height: 46px; padding: 12px 22px; border-radius: 999px; font-weight: 600; font-size: .95rem; transition: transform .15s, background .15s; }
+.btn:hover { text-decoration: none; transform: translateY(-2px); }
+.btn.solid { background: var(--coral); color: #fff; }
+.btn.ghost { color: #fff; border: 1.5px solid rgba(255,255,255,.45); }
+.btn.ghost:hover { background: rgba(255,255,255,.1); }
+.art { width: 100%; height: auto; overflow: visible; }
+.art path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.art .ring { fill: none; stroke: rgba(255,255,255,.08); stroke-width: 1.5; }
+.art .src { fill: #fff; }
+.art .arc { stroke: #fff; stroke-width: 4; opacity: .25; animation: arc 1.8s ease-in-out infinite; }
+.art .lead { stroke: rgba(255,255,255,.35); stroke-width: 2.5; stroke-dasharray: 4 8; animation: flow 1.2s linear infinite; }
+.art .coch { stroke: rgba(255,255,255,.14); stroke-width: 34; }
+.art .coch-line { stroke: rgba(255,255,255,.7); stroke-width: 2.5; }
+.art .el { fill: var(--coral); animation: pulse 1.8s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+.art .ecg { stroke: var(--coral); stroke-width: 5; stroke-dasharray: 520; stroke-dashoffset: 0; animation: draw 2.4s ease-out infinite; }
+.art .beat { fill: var(--coral); animation: pulse 2.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes arc { 0%,100% { opacity: .15; } 50% { opacity: .9; } }
+@keyframes flow { to { stroke-dashoffset: -24; } }
+@keyframes pulse { 0%,100% { opacity: .45; transform: scale(.8); } 50% { opacity: 1; transform: scale(1.2); } }
+@keyframes draw { 0% { stroke-dashoffset: 520; } 65%,100% { stroke-dashoffset: 0; } }
+.legend { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 10px; font-size: .8rem; color: rgba(255,255,255,.7); margin-top: -6px; }
+.legend b { display: block; color: #fff; font-weight: 600; font-size: .88rem; }
+.legend span:nth-child(2) { text-align: center; } .legend span:nth-child(3) { text-align: right; }
+.wrap-s { max-width: 1160px; margin: 0 auto; padding: 0 max(5vw, 18px); }
+.stats { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); border-top: 1px solid rgba(255,255,255,.14); margin-top: 40px; }
+.stats li { padding: 22px 6px 26px; font-size: .85rem; color: rgba(255,255,255,.72); }
+.stats li + li { padding-left: 22px; border-left: 1px solid rgba(255,255,255,.14); }
+.stats b { display: block; font-family: Outfit, sans-serif; font-size: clamp(2rem, 4.5vw, 2.8rem); font-weight: 600; color: #fff; line-height: 1.05; }
+@media (max-width: 860px) {
+  .hero .wrap { grid-template-columns: minmax(0,1fr); gap: 18px; }
+  .art-box { max-width: 520px; width: 100%; margin: 0 auto; }
+}
+@media (max-width: 560px) {
+  .stats { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .stats li:nth-child(3) { border-left: 0; padding-left: 6px; }
+  .stats li:nth-child(n+3) { border-top: 1px solid rgba(255,255,255,.14); }
+  .legend { font-size: .72rem; }
+}
+</style>
 <nav>
-  <div class="in sans">
-    <a class="name" href="#" style="font-family:'Source Serif 4',serif">Prabuddha Bhatarai</a>
+  <div class="wrap">
+    <a class="logo" href="#top"><i>PB</i><span>Prabuddha Bhatarai</span></a>
     <ul>
-      <li><a href="#about">About</a></li>
-      <li><a href="#education">Education</a></li>
+      <li><a href="#research">Research</a></li>
       <li><a href="#publications">Publications</a></li>
-      <li><a href="#projects">Research</a></li>
+      <li><a href="#talks">Talks</a></li>
+      <li><a href="#awards">Awards</a></li>
+      <li><a href="#journey">Journey</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
   </div>
 </nav>
 
-<div class="page">
-
-  <aside>
-    <!-- To use a photo: upload photo.jpg to the repo and replace "PB" with <img src="photo.jpg" alt="Prabuddha Bhatarai"> -->
-    <div class="photo">PB</div>
-    <h1>Prabuddha Bhatarai</h1>
-    <p class="role">PhD Student, Speech, Language &amp; Hearing Sciences</p>
-    <p class="aff"><a href="https://labs.utdallas.edu/neuro-aud-lab">Neuroaudiology Lab</a><br>The University of Texas at Dallas</p>
-    <ul class="links sans">
-      <li><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span>email@utdallas.edu</span></li>
-      <li><svg viewBox="0 0 24 24"><path d="M9 19c-4 1.5-4-2-6-2.5m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg><a href="https://github.com/PrabuddhaBhatarai">PrabuddhaBhatarai</a></li>
-      <li><svg viewBox="0 0 24 24"><path d="M4 19.5V5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v14.5"/><path d="M4 19.5A1.5 1.5 0 0 0 5.5 21H20"/><path d="M8 7h8M8 11h6"/></svg><a href="https://scholar.google.com/">Google Scholar</a></li>
-      <li><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/></svg><a href="https://www.linkedin.com/">LinkedIn</a></li>
+<header class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <p class="hi">PhD Candidate · UT Dallas</p>
+      <h1>How do people with cochlear implants <em>feel</em> sound?</h1>
+      <p class="sub">I'm Prabuddha Bhatarai, an audiologist and researcher studying the emotional and physiological side of hearing with a cochlear implant.</p>
+      <p class="who"><a href="https://labs.utdallas.edu/neuro-aud-lab">Neuroaudiology Lab</a> · Callier Center for Communication Disorders · with Dr. Kelly Jahn</p>
+      <div class="btns">
+        <a class="btn solid" href="#research">Explore my research</a>
+        <a class="btn ghost" href="cv.pdf">Download CV</a>
+      </div>
+    </div>
+    <div class="art-box">
+      <svg class="art" viewBox="0 0 660 500" role="img" aria-label="Sound waves enter a cochlea with an implant electrode array, producing a heartbeat-like emotional response">
+  <defs><radialGradient id="gl"><stop offset="0" stop-color="#ff6b57" stop-opacity=".35"/><stop offset="1" stop-color="#ff6b57" stop-opacity="0"/></radialGradient></defs>
+  <circle cx="300" cy="250" r="200" fill="url(#gl)"/>
+  <circle cx="300" cy="250" r="228" class="ring"/><circle cx="300" cy="250" r="170" class="ring"/>
+  <circle cx="24" cy="250" r="10" class="src"/><path class="arc" style="animation-delay:0.00s" d="M38,220 q22,30 0,60"/><path class="arc" style="animation-delay:0.45s" d="M64,198 q32,52 0,104"/><path class="arc" style="animation-delay:0.90s" d="M90,176 q42,74 0,148"/><path class="arc" style="animation-delay:1.35s" d="M116,154 q52,96 0,192"/>
+  <path class="lead" d="M150,250 C180,250 190,149 369,149"/>
+  <path class="coch" d="M287.0,250.0 L286.9,249.5 L286.9,249.0 L286.8,248.5 L286.8,248.0 L286.9,247.5 L286.9,246.9 L287.0,246.4 L287.0,245.9 L287.1,245.4 L287.3,244.9 L287.4,244.3 L287.6,243.8 L287.8,243.3 L288.0,242.8 L288.3,242.3 L288.6,241.8 L288.9,241.3 L289.2,240.9 L289.5,240.4 L289.9,239.9 L290.3,239.5 L290.7,239.1 L291.1,238.6 L291.6,238.2 L292.1,237.8 L292.6,237.5 L293.1,237.1 L293.6,236.8 L294.2,236.5 L294.7,236.2 L295.3,235.9 L295.9,235.6 L296.5,235.4 L297.2,235.2 L297.8,235.0 L298.5,234.8 L299.1,234.7 L299.8,234.5 L300.5,234.4 L301.2,234.4 L301.9,234.3 L302.6,234.3 L303.3,234.3 L304.0,234.4 L304.7,234.4 L305.4,234.5 L306.2,234.6 L306.9,234.8 L307.6,235.0 L308.3,235.2 L309.0,235.4 L309.7,235.7 L310.4,236.0 L311.1,236.3 L311.7,236.6 L312.4,237.0 L313.1,237.4 L313.7,237.8 L314.3,238.3 L314.9,238.8 L315.5,239.3 L316.0,239.8 L316.6,240.4 L317.1,241.0 L317.6,241.6 L318.1,242.2 L318.5,242.8 L319.0,243.5 L319.4,244.2 L319.7,244.9 L320.1,245.6 L320.4,246.4 L320.6,247.1 L320.9,247.9 L321.1,248.7 L321.3,249.5 L321.4,250.3 L321.5,251.2 L321.6,252.0 L321.6,252.8 L321.6,253.7 L321.6,254.5 L321.5,255.4 L321.4,256.2 L321.2,257.1 L321.0,257.9 L320.8,258.8 L320.5,259.6 L320.2,260.5 L319.9,261.3 L319.5,262.1 L319.0,263.0 L318.6,263.8 L318.1,264.6 L317.5,265.3 L316.9,266.1 L316.3,266.8 L315.7,267.6 L315.0,268.3 L314.3,268.9 L313.5,269.6 L312.7,270.2 L311.9,270.8 L311.0,271.4 L310.1,271.9 L309.2,272.4 L308.3,272.9 L307.3,273.4 L306.3,273.8 L305.3,274.2 L304.2,274.5 L303.2,274.8 L302.1,275.1 L301.0,275.3 L299.9,275.5 L298.7,275.6 L297.6,275.7 L296.5,275.8 L295.3,275.8 L294.1,275.7 L292.9,275.7 L291.8,275.5 L290.6,275.4 L289.4,275.1 L288.2,274.9 L287.1,274.6 L285.9,274.2 L284.7,273.8 L283.6,273.4 L282.5,272.9 L281.4,272.3 L280.3,271.7 L279.2,271.1 L278.1,270.4 L277.1,269.7 L276.1,268.9 L275.1,268.1 L274.2,267.3 L273.3,266.4 L272.4,265.4 L271.6,264.5 L270.7,263.4 L270.0,262.4 L269.3,261.3 L268.6,260.2 L268.0,259.1 L267.4,257.9 L266.8,256.7 L266.4,255.4 L265.9,254.2 L265.6,252.9 L265.2,251.6 L265.0,250.3 L264.8,248.9 L264.6,247.6 L264.5,246.2 L264.5,244.8 L264.5,243.4 L264.6,242.0 L264.8,240.6 L265.0,239.2 L265.3,237.8 L265.6,236.4 L266.0,235.0 L266.5,233.6 L267.0,232.2 L267.6,230.9 L268.3,229.5 L269.0,228.2 L269.8,226.9 L270.7,225.6 L271.6,224.3 L272.6,223.1 L273.6,221.9 L274.7,220.7 L275.9,219.6 L277.1,218.5 L278.4,217.4 L279.7,216.4 L281.1,215.4 L282.5,214.5 L284.0,213.6 L285.5,212.8 L287.0,212.0 L288.7,211.3 L290.3,210.7 L292.0,210.1 L293.7,209.5 L295.5,209.1 L297.3,208.7 L299.1,208.3 L300.9,208.1 L302.8,207.9 L304.7,207.7 L306.6,207.7 L308.5,207.7 L310.4,207.8 L312.4,207.9 L314.3,208.2 L316.3,208.5 L318.2,208.9 L320.1,209.3 L322.0,209.9 L323.9,210.5 L325.8,211.2 L327.7,212.0 L329.5,212.8 L331.4,213.7 L333.1,214.7 L334.9,215.8 L336.6,216.9 L338.3,218.2 L339.9,219.5 L341.5,220.8 L343.0,222.2 L344.5,223.7 L345.9,225.3 L347.3,226.9 L348.6,228.6 L349.8,230.3 L350.9,232.1 L352.0,234.0 L353.0,235.9 L354.0,237.9 L354.8,239.9 L355.6,241.9 L356.2,244.0 L356.8,246.1 L357.3,248.3 L357.7,250.5 L358.0,252.7 L358.2,254.9 L358.3,257.2 L358.3,259.5 L358.3,261.8 L358.1,264.1 L357.8,266.4 L357.4,268.7 L356.9,271.0 L356.3,273.3 L355.5,275.6 L354.7,277.9 L353.8,280.1 L352.8,282.4 L351.6,284.6 L350.4,286.7 L349.0,288.9 L347.6,291.0 L346.0,293.0 L344.4,295.0 L342.6,297.0 L340.8,298.9 L338.9,300.7 L336.8,302.5 L334.7,304.2 L332.5,305.9 L330.2,307.4 L327.8,308.9 L325.4,310.3 L322.8,311.6 L320.2,312.9 L317.5,314.0 L314.8,315.0 L312.0,316.0 L309.1,316.8 L306.2,317.5 L303.3,318.1 L300.3,318.7 L297.2,319.1 L294.1,319.3 L291.0,319.5 L287.9,319.6 L284.7,319.5 L281.6,319.3 L278.4,319.0 L275.2,318.5 L272.0,318.0 L268.8,317.3 L265.7,316.5 L262.5,315.5 L259.4,314.5 L256.3,313.3 L253.3,311.9 L250.3,310.5 L247.3,308.9 L244.4,307.2 L241.5,305.4 L238.7,303.5 L236.0,301.5 L233.4,299.3 L230.8,297.0 L228.3,294.6 L225.9,292.1 L223.7,289.5 L221.5,286.8 L219.4,284.0 L217.4,281.1 L215.6,278.1 L213.9,275.0 L212.3,271.9 L210.8,268.6 L209.5,265.3 L208.3,261.9 L207.2,258.5 L206.3,254.9 L205.6,251.4 L205.0,247.8 L204.5,244.1 L204.3,240.4 L204.1,236.7 L204.2,232.9 L204.4,229.1 L204.8,225.4 L205.4,221.6 L206.1,217.8 L207.0,214.0 L208.0,210.2 L209.3,206.5 L210.7,202.7 L212.3,199.0 L214.1,195.4 L216.0,191.8 L218.1,188.2 L220.4,184.7 L222.8,181.3 L225.5,178.0 L228.2,174.7 L231.2,171.5 L234.3,168.4 L237.5,165.4 L240.9,162.6 L244.5,159.8 L248.1,157.2 L252.0,154.6 L255.9,152.3 L260.0,150.0 L264.2,147.9 L268.6,146.0 L273.0,144.2 L277.5,142.5 L282.2,141.1 L286.9,139.8 L291.7,138.6 L296.6,137.7 L301.6,136.9 L306.6,136.3 L311.7,136.0 L316.8,135.8 L322.0,135.8 L327.2,136.0 L332.4,136.4 L337.6,137.0 L342.9,137.8 L348.1,138.8 L353.3,140.0 L358.5,141.4 L363.6,143.0 L368.7,144.9 L373.8,146.9 L378.8,149.2"/><path class="coch-line" d="M287.0,250.0 L286.9,249.5 L286.9,249.0 L286.8,248.5 L286.8,248.0 L286.9,247.5 L286.9,246.9 L287.0,246.4 L287.0,245.9 L287.1,245.4 L287.3,244.9 L287.4,244.3 L287.6,243.8 L287.8,243.3 L288.0,242.8 L288.3,242.3 L288.6,241.8 L288.9,241.3 L289.2,240.9 L289.5,240.4 L289.9,239.9 L290.3,239.5 L290.7,239.1 L291.1,238.6 L291.6,238.2 L292.1,237.8 L292.6,237.5 L293.1,237.1 L293.6,236.8 L294.2,236.5 L294.7,236.2 L295.3,235.9 L295.9,235.6 L296.5,235.4 L297.2,235.2 L297.8,235.0 L298.5,234.8 L299.1,234.7 L299.8,234.5 L300.5,234.4 L301.2,234.4 L301.9,234.3 L302.6,234.3 L303.3,234.3 L304.0,234.4 L304.7,234.4 L305.4,234.5 L306.2,234.6 L306.9,234.8 L307.6,235.0 L308.3,235.2 L309.0,235.4 L309.7,235.7 L310.4,236.0 L311.1,236.3 L311.7,236.6 L312.4,237.0 L313.1,237.4 L313.7,237.8 L314.3,238.3 L314.9,238.8 L315.5,239.3 L316.0,239.8 L316.6,240.4 L317.1,241.0 L317.6,241.6 L318.1,242.2 L318.5,242.8 L319.0,243.5 L319.4,244.2 L319.7,244.9 L320.1,245.6 L320.4,246.4 L320.6,247.1 L320.9,247.9 L321.1,248.7 L321.3,249.5 L321.4,250.3 L321.5,251.2 L321.6,252.0 L321.6,252.8 L321.6,253.7 L321.6,254.5 L321.5,255.4 L321.4,256.2 L321.2,257.1 L321.0,257.9 L320.8,258.8 L320.5,259.6 L320.2,260.5 L319.9,261.3 L319.5,262.1 L319.0,263.0 L318.6,263.8 L318.1,264.6 L317.5,265.3 L316.9,266.1 L316.3,266.8 L315.7,267.6 L315.0,268.3 L314.3,268.9 L313.5,269.6 L312.7,270.2 L311.9,270.8 L311.0,271.4 L310.1,271.9 L309.2,272.4 L308.3,272.9 L307.3,273.4 L306.3,273.8 L305.3,274.2 L304.2,274.5 L303.2,274.8 L302.1,275.1 L301.0,275.3 L299.9,275.5 L298.7,275.6 L297.6,275.7 L296.5,275.8 L295.3,275.8 L294.1,275.7 L292.9,275.7 L291.8,275.5 L290.6,275.4 L289.4,275.1 L288.2,274.9 L287.1,274.6 L285.9,274.2 L284.7,273.8 L283.6,273.4 L282.5,272.9 L281.4,272.3 L280.3,271.7 L279.2,271.1 L278.1,270.4 L277.1,269.7 L276.1,268.9 L275.1,268.1 L274.2,267.3 L273.3,266.4 L272.4,265.4 L271.6,264.5 L270.7,263.4 L270.0,262.4 L269.3,261.3 L268.6,260.2 L268.0,259.1 L267.4,257.9 L266.8,256.7 L266.4,255.4 L265.9,254.2 L265.6,252.9 L265.2,251.6 L265.0,250.3 L264.8,248.9 L264.6,247.6 L264.5,246.2 L264.5,244.8 L264.5,243.4 L264.6,242.0 L264.8,240.6 L265.0,239.2 L265.3,237.8 L265.6,236.4 L266.0,235.0 L266.5,233.6 L267.0,232.2 L267.6,230.9 L268.3,229.5 L269.0,228.2 L269.8,226.9 L270.7,225.6 L271.6,224.3 L272.6,223.1 L273.6,221.9 L274.7,220.7 L275.9,219.6 L277.1,218.5 L278.4,217.4 L279.7,216.4 L281.1,215.4 L282.5,214.5 L284.0,213.6 L285.5,212.8 L287.0,212.0 L288.7,211.3 L290.3,210.7 L292.0,210.1 L293.7,209.5 L295.5,209.1 L297.3,208.7 L299.1,208.3 L300.9,208.1 L302.8,207.9 L304.7,207.7 L306.6,207.7 L308.5,207.7 L310.4,207.8 L312.4,207.9 L314.3,208.2 L316.3,208.5 L318.2,208.9 L320.1,209.3 L322.0,209.9 L323.9,210.5 L325.8,211.2 L327.7,212.0 L329.5,212.8 L331.4,213.7 L333.1,214.7 L334.9,215.8 L336.6,216.9 L338.3,218.2 L339.9,219.5 L341.5,220.8 L343.0,222.2 L344.5,223.7 L345.9,225.3 L347.3,226.9 L348.6,228.6 L349.8,230.3 L350.9,232.1 L352.0,234.0 L353.0,235.9 L354.0,237.9 L354.8,239.9 L355.6,241.9 L356.2,244.0 L356.8,246.1 L357.3,248.3 L357.7,250.5 L358.0,252.7 L358.2,254.9 L358.3,257.2 L358.3,259.5 L358.3,261.8 L358.1,264.1 L357.8,266.4 L357.4,268.7 L356.9,271.0 L356.3,273.3 L355.5,275.6 L354.7,277.9 L353.8,280.1 L352.8,282.4 L351.6,284.6 L350.4,286.7 L349.0,288.9 L347.6,291.0 L346.0,293.0 L344.4,295.0 L342.6,297.0 L340.8,298.9 L338.9,300.7 L336.8,302.5 L334.7,304.2 L332.5,305.9 L330.2,307.4 L327.8,308.9 L325.4,310.3 L322.8,311.6 L320.2,312.9 L317.5,314.0 L314.8,315.0 L312.0,316.0 L309.1,316.8 L306.2,317.5 L303.3,318.1 L300.3,318.7 L297.2,319.1 L294.1,319.3 L291.0,319.5 L287.9,319.6 L284.7,319.5 L281.6,319.3 L278.4,319.0 L275.2,318.5 L272.0,318.0 L268.8,317.3 L265.7,316.5 L262.5,315.5 L259.4,314.5 L256.3,313.3 L253.3,311.9 L250.3,310.5 L247.3,308.9 L244.4,307.2 L241.5,305.4 L238.7,303.5 L236.0,301.5 L233.4,299.3 L230.8,297.0 L228.3,294.6 L225.9,292.1 L223.7,289.5 L221.5,286.8 L219.4,284.0 L217.4,281.1 L215.6,278.1 L213.9,275.0 L212.3,271.9 L210.8,268.6 L209.5,265.3 L208.3,261.9 L207.2,258.5 L206.3,254.9 L205.6,251.4 L205.0,247.8 L204.5,244.1 L204.3,240.4 L204.1,236.7 L204.2,232.9 L204.4,229.1 L204.8,225.4 L205.4,221.6 L206.1,217.8 L207.0,214.0 L208.0,210.2 L209.3,206.5 L210.7,202.7 L212.3,199.0 L214.1,195.4 L216.0,191.8 L218.1,188.2 L220.4,184.7 L222.8,181.3 L225.5,178.0 L228.2,174.7 L231.2,171.5 L234.3,168.4 L237.5,165.4 L240.9,162.6 L244.5,159.8 L248.1,157.2 L252.0,154.6 L255.9,152.3 L260.0,150.0 L264.2,147.9 L268.6,146.0 L273.0,144.2 L277.5,142.5 L282.2,141.1 L286.9,139.8 L291.7,138.6 L296.6,137.7 L301.6,136.9 L306.6,136.3 L311.7,136.0 L316.8,135.8 L322.0,135.8 L327.2,136.0 L332.4,136.4 L337.6,137.0 L342.9,137.8 L348.1,138.8 L353.3,140.0 L358.5,141.4 L363.6,143.0 L368.7,144.9 L373.8,146.9 L378.8,149.2"/><circle class="el" cx="265.9" cy="254.2" r="7" style="animation-delay:0.00s"/><circle class="el" cx="265.6" cy="236.4" r="7" style="animation-delay:0.11s"/><circle class="el" cx="275.9" cy="219.6" r="7" style="animation-delay:0.22s"/><circle class="el" cx="295.5" cy="209.1" r="7" style="animation-delay:0.33s"/><circle class="el" cx="320.1" cy="209.3" r="7" style="animation-delay:0.44s"/><circle class="el" cx="343.0" cy="222.2" r="7" style="animation-delay:0.55s"/><circle class="el" cx="356.8" cy="246.1" r="7" style="animation-delay:0.66s"/><circle class="el" cx="355.5" cy="275.6" r="7" style="animation-delay:0.77s"/><circle class="el" cx="336.8" cy="302.5" r="7" style="animation-delay:0.88s"/><circle class="el" cx="303.3" cy="318.1" r="7" style="animation-delay:0.99s"/><circle class="el" cx="262.5" cy="315.5" r="7" style="animation-delay:1.10s"/><circle class="el" cx="225.9" cy="292.1" r="7" style="animation-delay:1.21s"/><circle class="el" cx="205.6" cy="251.4" r="7" style="animation-delay:1.32s"/><circle class="el" cx="210.7" cy="202.7" r="7" style="animation-delay:1.43s"/><circle class="el" cx="244.5" cy="159.8" r="7" style="animation-delay:1.54s"/><circle class="el" cx="301.6" cy="136.9" r="7" style="animation-delay:1.65s"/><circle class="el" cx="368.7" cy="144.9" r="7" style="animation-delay:1.76s"/>
+  <path class="lead" d="M410,250 L470,250"/>
+  <path class="ecg" d="M470,250 L500,250 L510,236 L520,250 L534,250 L544,186 L556,316 L566,250 L586,250 L596,238 L606,250 L640,250"/><circle cx="640" cy="250" r="9" class="beat"/>
+</svg>
+      <p class="legend"><span><b>Sound</b>speech, music, the world</span><span><b>Cochlear implant</b>electrical hearing</span><span><b>Emotion &amp; body</b>feelings, heart, skin</span></p>
+    </div>
+  </div>
+  <div class="wrap-s">
+    <ul class="stats">
+      <li><b>9</b>journal articles</li>
+      <li><b>2</b>book chapters</li>
+      <li><b>16</b>talks &amp; posters</li>
+      <li><b>13</b>grants &amp; awards</li>
     </ul>
-    <a class="cv sans" href="cv.pdf">Download CV</a>
-  </aside>
+  </div>
+</header>
 
-  <main>
-    <section id="about">
-      <h2>About</h2>
-      <p>I am a PhD student in Speech, Language and Hearing Sciences at The University of Texas at Dallas, working in the <a href="https://labs.utdallas.edu/neuro-aud-lab">Neuroaudiology Lab</a> with Dr. Kelly Jahn at the Callier Center for Communication Disorders.</p>
-      <p>My current research looks at how people with cochlear implants respond to everyday, naturally occurring sounds — both behaviorally and through autonomic (physiological) measures. I trained as an audiologist in Nepal and India before coming to UT Dallas.</p>
-      <p>Outside the lab, I enjoy playing chess, watching cricket and exploring new TV shows.</p>
-      <ul class="interests sans">
-        <li>Cochlear implants</li><li>Sound sensitivity &amp; hyperacusis</li><li>Autonomic responses to sound</li><li>Tinnitus</li><li>Hearing health in Nepal</li>
-      </ul>
-    </section>
-
-    <section id="news">
-      <h2>News</h2>
-      <ul class="news">
-        <li><time class="sans">Dec 2026</time><span>Launched this website.</span></li>
-        <li><time class="sans">2024</time><span>Paper on quality of life in Nepali children with cochlear implants published in the <em>Indian Journal of Otolaryngology and Head &amp; Neck Surgery</em>.</span></li>
-      </ul>
-    </section>
-
-    <section id="education">
-      <h2>Education</h2>
-      <div class="entry">
-        <h3>PhD, Speech, Language and Hearing Sciences</h3><span class="when sans">In progress</span>
-        <span class="sub">The University of Texas at Dallas, USA</span>
-        <p class="desc">Neuroaudiology Lab · Advisor: Kelly Jahn, AuD, PhD</p>
+<style>
+#research { background: var(--bg); }
+.about { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: clamp(28px, 5vw, 72px); align-items: start; }
+.about p + p { margin-top: 14px; }
+.about .txt { font-size: 1.05rem; }
+.tags { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+.tags li { background: var(--aqua); color: var(--teal); padding: 6px 14px; border-radius: 999px; font-size: .85rem; font-weight: 500; }
+:root[data-theme=dark] .tags li { color: #9fd9d1; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme=light]) .tags li { color: #9fd9d1; } }
+.cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-top: 48px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 20px; overflow: hidden; display: flex; flex-direction: column; transition: transform .2s, box-shadow .2s; }
+.card:hover { transform: translateY(-4px); box-shadow: 0 18px 40px -20px rgba(11,79,92,.45); }
+.card .pic { height: 150px; display: grid; place-items: center; }
+.card .pic svg { width: 100%; height: 100%; }
+.card:nth-child(1) .pic { background: var(--teal); }
+.card:nth-child(2) .pic { background: var(--coral); }
+.card:nth-child(3) .pic { background: var(--aqua); }
+.card .body { padding: 22px 22px 24px; }
+.card .tag { font-size: .78rem; font-weight: 600; color: var(--coral-ink); }
+.card h3 { font-size: 1.3rem; font-weight: 600; margin: 6px 0 8px; }
+.card p { color: var(--muted); font-size: .95rem; }
+@media (max-width: 900px) { .about { grid-template-columns: minmax(0,1fr); } .cards { grid-template-columns: minmax(0,1fr); } }
+</style>
+<section class="band" id="research">
+  <div class="wrap">
+    <div class="about">
+      <div>
+        <p class="eyebrow">About me</p>
+        <h2 class="sec-h">Listening beyond words</h2>
       </div>
-      <div class="entry">
-        <h3>M.Sc. Audiology</h3>
-        <span class="sub">All India Institute of Speech and Hearing, Mysuru, India</span>
+      <div class="txt">
+        <p>A cochlear implant can restore access to sound, but hearing is about more than understanding speech. Sounds make us laugh, startle, relax and remember. My research asks how cochlear implant users experience those emotions, using listeners' own ratings alongside heart-rate and skin-conductance measures.</p>
+        <p>Before starting my PhD at UT Dallas, I trained and worked as an audiologist in Nepal and India. Outside the lab I play chess, follow cricket and hunt for good TV shows.</p>
+        <ul class="tags"><li>Cochlear implants</li><li>Auditory emotion</li><li>Autonomic physiology</li><li>Multisensory perception</li><li>Global hearing health</li></ul>
       </div>
-      <div class="entry">
-        <h3>Bachelor in Audiology and Speech-Language Pathology (BASLP)</h3>
-        <span class="sub">Institute of Medicine, Tribhuvan University, Kathmandu, Nepal</span>
+    </div>
+
+    <div class="cards">
+      <article class="card">
+        <div class="pic"><svg viewBox="0 0 300 150" aria-hidden="true">
+          <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M40 75s30-38 70-38 70 38 70 38-30 38-70 38-70-38-70-38z" stroke="#fff" stroke-width="4"/>
+            <circle cx="110" cy="75" r="17" stroke="#fff" stroke-width="4"/><circle cx="110" cy="75" r="6" fill="#ff6b57" stroke="none"/>
+            <path d="M205 50c14 0 22 12 22 25s-6 18-12 25-4 16-14 16" stroke="#fff" stroke-width="4"/>
+            <path d="M214 74c0-8-5-12-10-12" stroke="#fff" stroke-width="4"/>
+            <path d="M244 52c8 6 12 14 12 23s-4 17-12 23M258 40c12 9 18 22 18 35s-6 26-18 35" stroke="#ff6b57" stroke-width="4"/>
+            <path d="M138 75h46" stroke="#ff6b57" stroke-width="3" stroke-dasharray="3 7"/>
+          </g></svg></div>
+        <div class="body"><span class="tag">Dissertation · 2026</span><h3>Seeing and hearing emotion</h3><p>How do vision and hearing each contribute to the emotions cochlear implant users feel? Funded by the Dean's Dissertation Research Award and the Jerger Fellowship.</p></div>
+      </article>
+      <article class="card">
+        <div class="pic"><svg viewBox="0 0 300 150" aria-hidden="true">
+          <g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M30 80h40l12-24 16 54 16-74 16 62 10-18h36"/>
+            <path d="M232 58c9-12 30-8 28 9-2 14-28 31-28 31s-26-17-28-31c-2-17 19-21 28-9z" fill="rgba(255,255,255,.25)"/>
+          </g></svg></div>
+        <div class="body"><span class="tag">Published in JASA · 2026</span><h3>Feeling everyday sounds</h3><p>Measuring how cochlear implant listeners react to natural sounds, from emotional ratings to changes in heart rate and skin conductance.</p></div>
+      </article>
+      <article class="card">
+        <div class="pic"><svg viewBox="0 0 300 150" aria-hidden="true">
+          <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="70" cy="75" r="30" stroke="#0b4f5c" stroke-width="4"/>
+            <path d="M70 75m-12 0a12 12 0 1 1 24 0" stroke="#ff6b57" stroke-width="4"/>
+            <path d="M110 75h40" stroke="#0b4f5c" stroke-width="3" stroke-dasharray="3 7"/>
+            <rect x="160" y="40" width="110" height="70" rx="12" stroke="#0b4f5c" stroke-width="4"/>
+            <path d="M176 92h18M204 92h18M232 92h18M176 76h18M204 76h18M232 60h18M204 60h18" stroke="#ff6b57" stroke-width="7"/>
+          </g></svg></div>
+        <div class="body"><span class="tag">Stimulus validation · 2025</span><h3>A library of emotional sounds</h3><p>Building and validating a large set of affective sounds, across cultures, so auditory emotion can be studied reliably.</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<style>
+#publications { background: var(--aqua); }
+.feature { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px; align-items: center; background: var(--teal); color: #fff; border-radius: 24px; padding: clamp(24px, 4vw, 40px); margin: 34px 0 40px; position: relative; overflow: hidden; }
+.feature::after { content: ""; position: absolute; right: -60px; top: -60px; width: 220px; height: 220px; border-radius: 50%; border: 30px solid rgba(255,107,87,.25); }
+.feature .lab { font-size: .82rem; font-weight: 600; color: var(--coral); }
+.feature h3 { font-size: clamp(1.35rem, 3vw, 1.9rem); font-weight: 600; margin: 8px 0 10px; max-width: 760px; }
+.feature p { color: rgba(255,255,255,.78); font-size: .95rem; }
+.feature .btn { position: relative; z-index: 1; }
+.plist { list-style: none; display: grid; gap: 12px; }
+.plist li { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 16px; background: var(--card); border-radius: 16px; padding: 18px 20px; border: 1px solid var(--line); }
+.plist .yr { font-family: Outfit, sans-serif; font-weight: 600; font-size: 1.15rem; color: var(--coral-ink); }
+.pt { font-weight: 600; line-height: 1.4; }
+.pa { font-size: .88rem; color: var(--muted); margin-top: 4px; }
+.pa b { color: var(--ink); }
+.pv { font-size: .85rem; color: var(--muted); font-style: italic; margin-top: 2px; }
+.chip-link { font-style: normal; font-weight: 600; font-size: .8rem; margin-left: 6px; white-space: nowrap; }
+.subh { font-family: Outfit, sans-serif; font-size: 1.15rem; font-weight: 600; margin: 40px 0 14px; }
+@media (max-width: 640px) { .feature { grid-template-columns: minmax(0,1fr); } .plist li { grid-template-columns: minmax(0,1fr); gap: 4px; } }
+</style>
+<section class="band" id="publications">
+  <div class="wrap">
+    <p class="eyebrow">Publications</p>
+    <h2 class="sec-h">Research in print</h2>
+    <p class="lede">Peer-reviewed articles and book chapters on cochlear implants, tinnitus, hearing health and audiology services in South Asia.</p>
+
+    <div class="feature">
+      <div>
+        <span class="lab">Featured · First-author · 2026</span>
+        <h3>Emotional and Autonomic Responses to Natural Sounds in Listeners with Cochlear Implants</h3>
+        <p><b style="color:#fff">P. Bhatarai</b>, K. N. Jahn · <i>Journal of the Acoustical Society of America</i>, 159, 1235–1246</p>
       </div>
-    </section>
+      <a class="btn solid" href="https://doi.org/10.1121/10.0042405">Read paper ↗</a>
+    </div>
 
-    <section id="publications">
-      <h2>Publications</h2>
-      <ol class="pubs">
-        <li>
-          <div class="t">Examining the Quality of Life of Hearing-Impaired Children in Nepal with Cochlear Implants: Perspectives From Parents</div>
-          <div class="a">A. Bhattarai, S. Aryal, <b>P. Bhatarai</b>, A. Ghimire</div>
-          <div class="v">Indian Journal of Otolaryngology and Head &amp; Neck Surgery, 2024</div>
-        </li>
-        <li>
-          <div class="t">Awareness and Experience of Tinnitus in Nepalese Young Adult Population</div>
-          <div class="a">S. Aryal, <b>P. Bhatarai</b>, P. Prabhu</div>
-          <div class="v">Annals of Otology and Neurotology, 5(1), 36–43, 2022</div>
-        </li>
-      </ol>
-    </section>
+    <ul class="plist"><li><span class="yr">2024</span><div><p class="pt">Examining the Quality of Life of Hearing-Impaired Children in Nepal with Cochlear Implants: Perspectives From Parents</p><p class="pa">A. Bhattarai, S. Aryal, <b>P. Bhatarai</b>, A. Ghimire</p><p class="pv">Indian Journal of Otolaryngology and Head &amp; Neck Surgery </p></div></li><li><span class="yr">2023</span><div><p class="pt">Test Re-test Reliability of Virtual Acoustic Space Identification (VASI) Test in Young Adults with Normal Hearing</p><p class="pa">K. V. Nisha, <b>P. Bhatarai</b>, K. Suresh, S. Ghimire, P. Prabhu</p><p class="pv">Journal of Otology, 18(1), 55–62 </p></div></li><li><span class="yr">2023</span><div><p class="pt">Knowledge and Competency of First Aid and Basic Life Support (BLS) Skills in Speech and Hearing Students</p><p class="pa"><b>P. Bhatarai</b>, P. Lokwani, B. Bhattarai, D. R. Paudel, A. Sharma, P. Prabhu</p><p class="pv">Journal of Health and Allied Sciences NU, 13(4), 497–502 </p></div></li><li><span class="yr">2022</span><div><p class="pt">A Comparison of the Quality of Life of Parents of Children Using Hearing Aids and Those Using Cochlear Implants</p><p class="pa">S. A. Mundayoor, <b>P. Bhatarai</b>, P. Prabhu</p><p class="pv">Journal of Otology, 17(4), 211–217 </p></div></li></ul>
+    <details class="more"><summary>Show all 9 articles</summary><ul class="plist" style="margin-top:12px"><li><span class="yr">2022</span><div><p class="pt">Awareness and Experience of Tinnitus in Nepalese Young Adult Population</p><p class="pa">S. Aryal, <b>P. Bhatarai</b>, P. Prabhu</p><p class="pv">Annals of Otology and Neurotology, 5(1), 36–43 <a class="chip-link" href="https://doi.org/10.1055/s-0043-1764177">DOI ↗</a></p></div></li><li><span class="yr">2022</span><div><p class="pt">Knowledge and Attitude of Nurses about Newborn Hearing Screening in Nepal</p><p class="pa">A. Sharma, <b>P. Bhatarai</b>, S. Kunwar, P. Prabhu</p><p class="pv">Journal of Neonatal Nursing, 28(6), 420–424 </p></div></li><li><span class="yr">2021</span><div><p class="pt">Auditory Brainstem Implants in Children with Inner Ear Anomalies: An Indian Perspective</p><p class="pa">P. Kumar, <b>P. Bhatarai</b>, A. Jayan</p><p class="pv">Indian Journal of Otolaryngology and Head &amp; Neck Surgery <a class="chip-link" href="https://doi.org/10.1007/s12070-021-02900-6">DOI ↗</a></p></div></li><li><span class="yr">2020</span><div><p class="pt">Audiology and Speech-Language Pathology Services in Pediatric Population during COVID Pandemic in Nepal</p><p class="pa"><b>P. Bhatarai</b>, B. Bhattarai, S. L. Karna</p><p class="pv">Nepalese Medical Journal, 3(2), 398–401 </p></div></li></ul></details>
 
-    <section id="projects">
-      <h2>Current Research</h2>
-      <div class="projects">
-        <div class="proj">
-          <h3>Responses to everyday sounds with cochlear implants</h3><p>Measuring behavioral and autonomic reactions to naturally occurring sounds in cochlear implant users.</p><div class="lang sans">Neuroaudiology Lab · UT Dallas</div>
-        </div>
+    <h3 class="subh">Book chapters</h3>
+    <ul class="plist"><li><span class="yr">2025</span><div><p class="pt">Bone Conduction Implants: Audiological Perspectives</p><p class="pa">P. Kumar, <b>P. Bhatarai</b>, A. Kumar, K. Apeksha, N. K. Singh</p><p class="pv">Advances in Implantation Otology (Springer) </p></div></li><li><span class="yr">2025</span><div><p class="pt">Cochlear Implants: Audiological Perspectives</p><p class="pa">P. Kumar, <b>P. Bhatarai</b>, K. Apeksha, N. K. Singh</p><p class="pv">Advances in Implantation Otology (Springer), pp. 183–203 <a class="chip-link" href="https://doi.org/10.1007/978-981-96-8671-1_11">DOI ↗</a></p></div></li></ul>
+  </div>
+</section>
+
+<style>
+.tgrid { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 16px; margin-top: 34px; }
+.tgrid li { border: 1px solid var(--line); border-radius: 18px; padding: 20px; background: var(--card); display: flex; flex-direction: column; gap: 4px; }
+.kind { align-self: flex-start; font-size: .75rem; font-weight: 600; padding: 4px 10px; border-radius: 999px; margin-bottom: 8px; }
+.k-inv { background: var(--coral); color: #fff; }
+.k-pod { background: var(--teal); color: #fff; }
+.k-pos { background: var(--aqua); color: var(--teal); }
+.k-talk { background: transparent; color: var(--muted); border: 1px solid var(--line); }
+:root[data-theme=dark] .k-pos { color: #9fd9d1; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme=light]) .k-pos { color: #9fd9d1; } }
+.tgrid .pv { margin-top: auto; padding-top: 8px; font-style: normal; }
+</style>
+<section class="band" id="talks">
+  <div class="wrap">
+    <p class="eyebrow">Talks &amp; posters</p>
+    <h2 class="sec-h">Sharing the work</h2>
+    <p class="lede">Invited talks, podium presentations and posters at national and international meetings.</p>
+    <ul class="tgrid"><li><span class="kind k-inv">Invited talk</span><p class="pt">Emotional Responses to Naturally Occurring Sounds in Individuals with Cochlear Implants</p><p class="pa"><b>P. Bhatarai</b></p><p class="pv">North Texas Cochlear Implant Symposium, Dallas · Aug 2026</p></li><li><span class="kind k-pod">Podium</span><p class="pt">Effects of Cochlear Implant Spectral Degradation on Affective Sound Processing</p><p class="pa">K. Jahn, <b>P. Bhatarai</b></p><p class="pv">190th Meeting of the Acoustical Society of America, Philadelphia · May 2026</p></li><li><span class="kind k-pos">Poster</span><p class="pt">Cochlear Implant Listeners’ Emotional Experiences in Response to Natural Sound</p><p class="pa"><b>P. Bhatarai</b>, K. Jahn</p><p class="pv">American Academy of Audiology, San Antonio · Apr 2026</p></li><li><span class="kind k-pos">Poster</span><p class="pt">Self-Perceived Hearing Deficits Are Associated with Emotional Responses to Sound</p><p class="pa"><b>P. Bhatarai</b>, K. Jahn</p><p class="pv">70th TSHA Convention, Fort Worth · Feb 2026</p></li><li><span class="kind k-inv">Invited talk</span><p class="pt">Emotional and Autonomic Responses to Environmental Sounds in Listeners with Cochlear Implants</p><p class="pa"><b>P. Bhatarai</b></p><p class="pv">SLH Research Talk, Center for BrainHealth, UT Dallas · Jan 2026</p></li><li><span class="kind k-pos">Poster</span><p class="pt">Cross-cultural Validation of a Large Set of Affective Sound Stimuli for Studying Auditory Emotion</p><p class="pa">J. Ly, <b>P. Bhatarai</b>, K. Jahn</p><p class="pv">ASHA Convention, Washington, DC · Nov 2025</p></li></ul>
+    <details class="more"><summary>Show all 16 presentations</summary><ul class="tgrid" style="margin-top:16px"><li><span class="kind k-pos">Poster</span><p class="pt">Behavioral and Physiological Responses to Emotionally Evocative Sounds in Adults with Cochlear Implants</p><p class="pa"><b>P. Bhatarai</b>, K. Jahn</p><p class="pv">Conference on Implantable Auditory Prostheses, Lake Tahoe · Jul 2025</p></li><li><span class="kind k-pos">Poster</span><p class="pt">Emotional Responses to Environmental Sounds in Listeners with Cochlear Implants</p><p class="pa"><b>P. Bhatarai</b>, K. Jahn</p><p class="pv">American Academy of Audiology + HearTECH Expo, New Orleans · Mar 2025</p></li><li><span class="kind k-pos">Poster</span><p class="pt">Validation of a Large Set of Affective Auditory Stimuli</p><p class="pa"><b>P. Bhatarai</b>, J. Ly, K. Jahn</p><p class="pv">52nd American Auditory Society Conference, Scottsdale · Feb 2025</p></li><li><span class="kind k-pos">Poster</span><p class="pt">Disability Certification Criteria in Audio Vestibular Disorders: Global Perspectives</p><p class="pa"><b>P. Bhatarai</b>, A. Jayan, P. Kumar</p><p class="pv">IALP Audiology Conference · 2022</p></li><li><span class="kind k-pos">Poster</span><p class="pt">Myths and Misconceptions regarding Hearing Aid Use in Nepalese Population</p><p class="pa"><b>P. Bhatarai</b>, D. R. Paudel, B. Bhattarai</p><p class="pv">IALP Audiology Conference · 2022</p></li><li><span class="kind k-pos">Poster</span><p class="pt">Profiling of Beneficiaries of Hearing Disability Certification at a Central Government Institute</p><p class="pa">P. Lokwani, <b>P. Bhatarai</b>, P. Kumar</p><p class="pv">IALP Audiology Conference · 2022</p></li><li><span class="kind k-pos">Poster</span><p class="pt">Knowledge regarding Ear &amp; Hearing Care and Perception of Hearing Impairment in Nepalese Population</p><p class="pa">D. R. Paudel, <b>P. Bhatarai</b>, B. Bhattarai</p><p class="pv">IALP Audiology Conference · 2022</p></li><li><span class="kind k-talk">Talk</span><p class="pt">Comparison of Current and Necessary Practice of Family-Centered Care for Adult Audiological Rehabilitation</p><p class="pa"><b>P. Bhatarai</b>, S. Mundayoor, P. Prabhu</p><p class="pv">1st AIISH Audiology Convention · 2022</p></li><li><span class="kind k-talk">Talk</span><p class="pt">Test-retest Reliability of Virtual Acoustic Space Identification Test as a Function of Age</p><p class="pa"><b>P. Bhatarai</b>, S. Kruthika, K. V. Nisha, P. Prabhu</p><p class="pv">International Symposium of Audiological Medicine · 2021</p></li><li><span class="kind k-talk">Talk</span><p class="pt">Evaluation of Envelope Regularity Discrimination Abilities in Musicians and Non-musicians</p><p class="pa">A. Umashankar, <b>P. Bhatarai</b>, S. Mundayoor, P. Prabhu</p><p class="pv">16th International Conference on Music Perception and Cognition · 2021</p></li></ul></details>
+  </div>
+</section>
+
+<style>
+#awards { background: var(--teal); color: #fff; }
+#awards .eyebrow { color: var(--coral); }
+#awards .lede { color: rgba(255,255,255,.75); }
+.grants { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 16px; margin-top: 34px; }
+.grants li { background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.14); border-radius: 18px; padding: 22px; }
+.grants .yr { display: inline-block; background: var(--coral); color: #fff; font-weight: 600; font-size: .8rem; padding: 3px 10px; border-radius: 999px; }
+.grants h3 { font-size: 1.2rem; font-weight: 600; margin: 12px 0 2px; }
+.grants .org { color: rgba(255,255,255,.7); font-size: .9rem; }
+.grants .proj { margin-top: 10px; font-size: .9rem; color: rgba(255,255,255,.88); font-style: italic; }
+.awards { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap: 12px; margin-top: 14px; }
+.awards li { display: flex; flex-direction: column; gap: 2px; padding: 16px 18px; border-radius: 14px; background: rgba(255,255,255,.05); border-left: 4px solid var(--coral); }
+.awards .yr { font-size: .78rem; color: var(--coral); font-weight: 600; }
+.awards b { font-weight: 600; }
+.awards span:last-child { font-size: .85rem; color: rgba(255,255,255,.7); }
+#awards .subh { color: #fff; }
+@media (max-width: 720px) { .grants { grid-template-columns: minmax(0,1fr); } }
+</style>
+<section class="band" id="awards">
+  <div class="wrap">
+    <p class="eyebrow">Grants &amp; awards</p>
+    <h2 class="sec-h">Support and recognition</h2>
+    <p class="lede">Research funding and honors that have supported my doctoral work.</p>
+    <ul class="grants"><li><span class="yr">2026</span><h3>Dean of Graduate Education Dissertation Research Award</h3><p class="org">UT Dallas</p><p class="proj">“Differential contribution of auditory and visual modalities to multisensory emotional experiences in individuals with cochlear implants”</p></li><li><span class="yr">2026</span><h3>Susan and Jim Jerger Research in Audiology Fellowship</h3><p class="org">UT Dallas</p><p class="proj">“Differential contribution of auditory and visual modalities to multisensory emotional experiences in individuals with cochlear implants”</p></li><li><span class="yr">2024</span><h3>Elisabeth Wiig Doctoral Student Research Fund</h3><p class="org">Texas Speech and Hearing Foundation</p><p class="proj">“Emotional responses to speech and environmental sounds by cochlear implant users”</p></li><li><span class="yr">2023</span><h3>Susan and Jim Jerger Research in Audiology Fellowship</h3><p class="org">UT Dallas</p><p class="proj">“Emotional responses to non-speech sounds by cochlear implant users”</p></li></ul>
+    <h3 class="subh">Awards &amp; honors</h3>
+    <ul class="awards"><li><span class="yr">2026</span><b>Bio-Behavioral Fellowship</b><span>School of Behavioral and Brain Sciences, UT Dallas</span></li><li><span class="yr">2026</span><b>Student Transportation Award</b><span>190th Meeting of the Acoustical Society of America</span></li><li><span class="yr">2026</span><b>Selected Participant</b><span>Acoustical Society of America School</span></li><li><span class="yr">2026</span><b>Pathways Program Protégé</b><span>American Speech-Language-Hearing Association</span></li><li><span class="yr">2026</span><b>Student Registration Scholarship</b><span>TSHA Convention</span></li><li><span class="yr">2025</span><b>New Century Doctoral Scholarship</b><span>American Speech-Language-Hearing Foundation</span></li><li><span class="yr">2025</span><b>Best Poster Award</b><span>SLHS category, School of Behavioral and Brain Sciences, UT Dallas</span></li><li><span class="yr">2025</span><b>Bio-Behavioral Fellowship</b><span>School of Behavioral and Brain Sciences, UT Dallas</span></li><li><span class="yr">2025</span><b>Student Aid Award</b><span>Conference on Implantable Auditory Prostheses</span></li></ul>
+  </div>
+</section>
+
+<style>
+.route { position: relative; margin-top: 44px; }
+.route svg { width: 100%; height: auto; display: block; }
+.route .path { fill: none; stroke: var(--coral); stroke-width: 3; stroke-dasharray: 2 10; stroke-linecap: round; animation: flow 1.4s linear infinite; }
+.stops { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 16px; margin-top: 8px; }
+.stops li { background: var(--aqua); border-radius: 18px; padding: 20px; }
+.stops .flag { font-size: .78rem; font-weight: 600; color: var(--coral-ink); }
+.stops h3 { font-size: 1.35rem; font-weight: 600; margin: 4px 0 6px; }
+.stops p { font-size: .9rem; color: var(--muted); }
+.two { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 40px; margin-top: 48px; }
+.tl { list-style: none; border-left: 2px solid var(--line); margin-left: 6px; }
+.tl li { position: relative; padding: 0 0 20px 22px; display: flex; flex-direction: column; }
+.tl li::before { content: ""; position: absolute; left: -8px; top: 5px; width: 14px; height: 14px; border-radius: 50%; background: var(--bg); border: 3px solid var(--teal); }
+.tl li:first-child::before { background: var(--coral); border-color: var(--coral); }
+.tl .yr { font-size: .8rem; color: var(--muted); font-weight: 500; }
+.tl b { font-family: Outfit, sans-serif; font-weight: 600; font-size: 1.05rem; }
+.tl span:last-child { font-size: .9rem; color: var(--muted); }
+.small { list-style: none; display: grid; gap: 10px; }
+.small li { display: grid; grid-template-columns: 48px minmax(0,1fr); gap: 10px; font-size: .92rem; }
+.small .yr { font-weight: 600; color: var(--coral-ink); }
+.mem { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
+.mem li { border: 1px solid var(--line); padding: 6px 12px; border-radius: 999px; font-size: .82rem; }
+@media (max-width: 760px) { .stops, .two { grid-template-columns: minmax(0,1fr); } .route { display: none; } }
+</style>
+<section class="band" id="journey">
+  <div class="wrap">
+    <p class="eyebrow">Journey</p>
+    <h2 class="sec-h">From Kathmandu to Dallas</h2>
+    <p class="lede">Clinical training across South Asia, now research in the United States.</p>
+    <div class="route"><svg viewBox="0 0 1000 60" aria-hidden="true"><path class="path" d="M160 50 C 330 -10, 480 -10, 500 50 S 760 -10, 840 50"/></svg></div>
+    <ul class="stops">
+      <li><span class="flag">Nepal · 2014 – 2018</span><h3>Kathmandu</h3><p>Bachelor in Audiology and Speech-Language Pathology, Institute of Medicine</p></li>
+      <li><span class="flag">India · 2019 – 2021</span><h3>Mysuru</h3><p>M.Sc. Audiology, All India Institute of Speech and Hearing</p></li>
+      <li><span class="flag">USA · 2023 – present</span><h3>Dallas</h3><p>PhD, Speech, Language &amp; Hearing Sciences, The University of Texas at Dallas</p></li>
+    </ul>
+    <div class="two">
+      <div><h3 class="subh" style="margin-top:0">Experience</h3><ul class="tl"><li><span class="yr">2024 – now</span><b>Research Assistant</b><span>The University of Texas at Dallas, USA</span></li><li><span class="yr">2023 – 24</span><b>Teaching Assistant</b><span>The University of Texas at Dallas, USA</span></li><li><span class="yr">2023</span><b>Audiologist</b><span>Modern Diagnostics Hearing Center, Kathmandu</span></li><li><span class="yr">2022 – 23</span><b>Audiologist Grade I</b><span>All India Institute of Speech and Hearing, Mysuru</span></li><li><span class="yr">2018 – 19</span><b>Audiologist</b><span>Ear Center, Green Pasture Hospital, Pokhara</span></li></ul></div>
+      <div>
+        <h3 class="subh" style="margin-top:0">Teaching certifications</h3><ul class="small"><li><span class="yr">2026</span><span>Advanced Certification in Effective Teaching, ACUE</span></li><li><span class="yr">2025</span><span>Effective Teaching Practice Framework Certificate, ACUE</span></li><li><span class="yr">2024</span><span>Graduate Teaching Certificate, UT Dallas</span></li></ul>
+        <h3 class="subh">Memberships</h3><ul class="mem"><li>Acoustical Society of America</li><li>American Auditory Society</li><li>American Academy of Audiology</li><li>National Student Speech Language Hearing Association</li><li>AIISH Alumni Association</li><li>Licensed Audiologist &amp; SLP, Nepal</li></ul>
       </div>
-    </section>
+    </div>
+  </div>
+</section>
 
-    <section id="contact">
-      <h2>Contact</h2>
-      <p>The best way to reach me is by email at <span class="sans" style="font-size:.92em">email@utdallas.edu</span>. I'm happy to talk about research, collaborations or questions about my work.</p>
-      <p>Neuroaudiology Lab, Callier Center – Dallas, 1966 Inwood Rd., Room J226, Dallas, TX 75235</p>
-    </section>
-  </main>
-</div>
+<style>
+#contact { background: var(--coral); color: #fff; text-align: center; }
+#contact h2 { font-size: clamp(2rem, 5vw, 3.2rem); font-weight: 700; }
+#contact p { margin: 14px auto 0; max-width: 560px; color: rgba(255,255,255,.92); }
+.mail { display: inline-block; margin-top: 26px; font-family: Outfit, sans-serif; font-size: clamp(1.05rem, 3vw, 1.6rem); font-weight: 600; color: #fff; background: rgba(0,0,0,.12); padding: 14px 26px; border-radius: 999px; overflow-wrap: anywhere; }
+.mail:hover { text-decoration: none; background: rgba(0,0,0,.2); }
+.social { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin-top: 22px; list-style: none; }
+.social a { color: #fff; border: 1.5px solid rgba(255,255,255,.55); border-radius: 999px; padding: 10px 18px; font-weight: 600; font-size: .9rem; display: inline-block; min-height: 44px; }
+.social a:hover { background: rgba(255,255,255,.15); text-decoration: none; }
+.addr { font-size: .85rem; opacity: .85; }
+footer { background: var(--teal); color: rgba(255,255,255,.65); font-size: .82rem; padding: 22px 0; }
+footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+</style>
+<section class="band" id="contact">
+  <div class="wrap">
+    <h2>Let's talk about sound.</h2>
+    <p>I'm always glad to hear about research, collaborations or questions about cochlear implants and emotion.</p>
+    <a class="mail" href="mailto:prabuddha.bhatarai@utdallas.edu">prabuddha.bhatarai@utdallas.edu</a>
+    <ul class="social">
+      <li><a href="https://scholar.google.com/citations?user=qXcHskIAAAAJ&amp;hl=en">Google Scholar</a></li>
+      <li><a href="https://github.com/PrabuddhaBhatarai">GitHub</a></li>
+      <li><a href="https://labs.utdallas.edu/neuro-aud-lab">Neuroaudiology Lab</a></li>
+      <li><a href="cv.pdf">CV (PDF)</a></li>
+    </ul>
+    <p class="addr">Callier Center – Dallas, 1966 Inwood Rd., Room J226, Dallas, TX 75235</p>
+  </div>
+</section>
 
-<footer class="sans">© <span id="y"></span> Prabuddha Bhatarai · Hosted on GitHub Pages</footer>
+<footer><div class="wrap"><span>© <span id="y">2026</span> Prabuddha Bhatarai</span><span>Hosted on GitHub Pages</span></div></footer>
 
 <script>{ document.getElementById('y').textContent = new Date().getFullYear(); }</script>
 </body>
